@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_page_contacts",
+  "info": {
+    "displayName": "Contact",
+    "icon": "handHeart",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "address": {
+      "type": "text"
+    },
+    "telephone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "telephoneLabel": {
+      "type": "string"
+    },
+    "emailLabel": {
+      "type": "string"
+    }
+  }
+}

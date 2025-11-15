@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_page_addresses",
+  "info": {
+    "displayName": "Address",
+    "icon": "house",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "location": {
+      "type": "string"
+    },
+    "landmark": {
+      "type": "string"
+    }
+  }
+}

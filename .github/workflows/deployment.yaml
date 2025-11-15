@@ -1,0 +1,80 @@
+name: Deployment Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Set up node version
+      uses: actions/setup-node@v3
+      with:
+        node-version: '20.19.0'
+        
+    - name: Set Production Mode
+      run: echo "NODE_ENV=production" >> $GITHUB_ENV
+
+    - name: Install Node.js Dependencies
+      run: yarn
+    
+    - name: Free Up Memory
+      run: sudo swapoff -a && sudo swapon -a
+
+    - name: Build Strapi Import Plugin
+      run: |
+        cd src/plugins/properties-import
+        rm -rf node_modules yarn.lock
+        yarn
+        yarn build
+
+    - name: Run Strapi Build
+      run: NODE_OPTIONS="--max-old-space-size=4096" yarn build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Set up node version
+      uses: actions/setup-node@v3
+      with:
+        node-version: '20.12.0'
+
+    - name: Deploy Strapi to Droplet
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USERNAME }}
+        key: ${{ secrets.KEY }}
+        timeout: "1800s"
+        command_timeout: "1800s"
+        script: |
+          git pull origin main
+
+          cd src/plugins/properties-import
+          yarn build
+
+          echo "Pulling latest Docker images..."
+          sudo docker-compose pull
+          
+          echo "Building new Docker images..."
+          sudo docker-compose build --no-cache
+
+          echo "Restarting containers..."
+          sudo docker-compose down
+          sudo docker-compose up -d
+
+          echo "Cleaning up old Docker images..."
+          sudo docker system prune -af
+
+    - name: Health Check
+      run: curl -f ${{ secrets.APP_URL }} || exit 1

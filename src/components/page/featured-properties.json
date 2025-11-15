@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_page_featured_properties",
+  "info": {
+    "displayName": "Featured Properties",
+    "icon": "crown"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

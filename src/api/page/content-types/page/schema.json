@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Page",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "seoMetadata": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "pageProps": {
+      "type": "dynamiczone",
+      "components": [
+        "page.featured-properties",
+        "page.featured-cities",
+        "page.banner",
+        "page.featured-agents",
+        "page.property-type",
+        "page.expert-help",
+        "page.home-help",
+        "page.about",
+        "page.address"
+      ]
+    }
+  }
+}

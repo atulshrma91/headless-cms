@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_page_featured_cities",
+  "info": {
+    "displayName": "Featured Cities",
+    "icon": "earth",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "cities": {
+      "displayName": "Cities",
+      "type": "component",
+      "repeatable": true,
+      "component": "page.cities"
+    }
+  }
+}

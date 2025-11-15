@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_page_abouts",
+  "info": {
+    "displayName": "About",
+    "icon": "discuss",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

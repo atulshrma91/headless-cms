@@ -1,0 +1,8 @@
+.tmp/
+.cache/
+.git/
+build/
+node_modules/
+src/plugins/xml-properties-import/node_modules/
+src/plugins/google-properties-import/node_modules/
+public/uploads/

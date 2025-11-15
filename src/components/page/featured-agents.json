@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_page_featured_agents",
+  "info": {
+    "displayName": "Featured Agents",
+    "icon": "user",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "singleType",
+  "collectionName": "global_page_components",
+  "info": {
+    "singularName": "global-page-component",
+    "pluralName": "global-page-components",
+    "displayName": "Global Page Component",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "header": {
+      "displayName": "Header",
+      "type": "component",
+      "repeatable": false,
+      "component": "page.header"
+    },
+    "footer": {
+      "displayName": "Footer",
+      "type": "component",
+      "repeatable": false,
+      "component": "page.footer"
+    }
+  }
+}

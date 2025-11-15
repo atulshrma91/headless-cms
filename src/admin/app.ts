@@ -1,0 +1,46 @@
+import type { StrapiApp } from '@strapi/strapi/admin';
+
+export default {
+  config: {
+    locales: [
+      // 'ar',
+      // 'fr',
+      // 'cs',
+      // 'de',
+      // 'dk',
+      // 'es',
+      // 'he',
+      // 'id',
+      // 'it',
+      // 'ja',
+      // 'ko',
+      // 'ms',
+      // 'nl',
+      // 'no',
+      // 'pl',
+      // 'pt-BR',
+      // 'pt',
+      // 'ru',
+      // 'sk',
+      // 'sv',
+      // 'th',
+      // 'tr',
+      // 'uk',
+      // 'vi',
+      // 'zh-Hans',
+      // 'zh',
+    ],
+    translations: {
+        en: {
+            "Auth.form.welcome.title": "Welcome to Headless CMS",
+            "Auth.form.welcome.subtitle": "Sign in to access your dashboard",
+            "HomePage.head.title": "Dashboard",
+            "HomePage.header.title": "Hi {name}",
+            "HomePage.header.subtitle": "Welcome to Headless CMS dashboard",
+            "Settings.application.description": "Dashboard global information",
+        },
+    },
+    tutorials: false,
+  },
+  bootstrap(app: StrapiApp) {},
+};

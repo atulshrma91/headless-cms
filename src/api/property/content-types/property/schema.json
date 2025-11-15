@@ -1,0 +1,141 @@
+{
+  "kind": "collectionType",
+  "collectionName": "properties",
+  "info": {
+    "singularName": "property",
+    "pluralName": "properties",
+    "displayName": "Property",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "price": {
+      "type": "decimal",
+      "column": {
+        "type": "decimal",
+        "args": [
+          20,
+          6
+        ]
+      }
+    },
+    "size": {
+      "type": "decimal",
+      "column": {
+        "type": "decimal",
+        "args": [
+          20,
+          6
+        ]
+      }
+    },
+    "size_prefix": {
+      "type": "string"
+    },
+    "bedrooms": {
+      "type": "decimal",
+      "column": {
+        "type": "decimal",
+        "args": [
+          20,
+          6
+        ]
+      }
+    },
+    "bathrooms": {
+      "type": "decimal",
+      "column": {
+        "type": "decimal",
+        "args": [
+          20,
+          6
+        ]
+      }
+    },
+    "address": {
+      "type": "text"
+    },
+    "map_address": {
+      "type": "text"
+    },
+    "property_type": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::property-type.property-type"
+    },
+    "property_status": {
+      "type": "enumeration",
+      "enum": [
+        "FOR SALE",
+        "SOLD",
+        "UNDER CONTRACT",
+        "PENDING",
+        "NEW CONSTRUCTION",
+        "UNDER CONSTRUCTION"
+      ]
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "featured_image": {
+      "type": "text"
+    },
+    "gallery_images": {
+      "type": "json"
+    },
+    "agent": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::agent.agent"
+    },
+    "featured_image_upload": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "gallery_images_upload": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "area": {
+      "type": "string"
+    },
+    "estYear": {
+      "type": "date"
+    },
+    "importType": {
+      "type": "enumeration",
+      "enum": [
+        "XML",
+        "GOOGLE"
+      ]
+    }
+  }
+}
